@@ -43,6 +43,10 @@
     padding: 40px clamp(20px, 5vw, 72px); background: #1A1A1F;
   }
   .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Phones and tall screens: the video is three clips side by side; zoom in so only the middle clip shows */
+  @media (max-aspect-ratio: 1/1) {
+    .hero-video { left: -101%; right: auto; width: 302%; }
+  }
   .hero-scrim { position: absolute; inset: 0; background: rgba(11, 11, 13, 0.52); }
   .hero > *:not(.hero-video):not(.hero-scrim) { position: relative; }
   .topbar {
@@ -292,8 +296,8 @@
       <p>1v1, 2v2 or 3v3</p>
     </li>
   </ol>
-  <!-- I'M READY opens the player profile form (Google Forms) -->
-  <a class="join-btn" href="https://forms.gle/WTjhY6XyhKuhB7NM6" target="_blank" rel="noopener">I'm ready</a>
+  <!-- I'M READY opens the player profile + payment form (Jotform) -->
+  <a class="join-btn" href="https://form.jotform.com/263534040174046" target="_blank" rel="noopener">I'm ready</a>
   <p class="dlg-note">Questions first? <a href="#faq" data-close-join>Read the FAQs</a></p>
 </dialog>
 
