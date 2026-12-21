@@ -95,6 +95,25 @@
   .faq-icon { flex: none; font-family: Inter, system-ui, sans-serif; font-size: 28px; font-weight: 400; color: var(--accent); }
   .faq-a { margin: 0; padding: 0 8px 28px; max-width: 680px; font-family: Montserrat, Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.65; letter-spacing: 0.02em; color: var(--muted); }
   .faq-a[hidden] { display: none; }
+  /* Rules answer: format tabs + lists */
+  .rules-tabs { display: flex; gap: 8px; margin: 2px 0 20px; }
+  .rules-tab {
+    min-height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); cursor: pointer;
+    font-family: var(--display); font-size: 17px; letter-spacing: 0.08em;
+  }
+  .rules-tab[aria-selected="true"] { border-color: var(--accent); color: var(--text); background: #1C1C1F; }
+  .rules-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rules-panel[hidden] { display: none; }
+  .rules-goal { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); }
+  .rules-goal em { font-style: normal; color: var(--accent); }
+  .rules-sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .rules-list { margin: 0; padding: 0; list-style: none; }
+  .rules-list li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid #1E1E22; }
+  .rules-list li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .rules-list b { font-weight: 600; color: var(--text); }
+  .rules-head { margin: 22px 0 6px; font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+  .rules-note { margin: 16px 0 0; font-size: 13px; color: #8E8B85; }
 
   /* ---------- Next event + How it works ---------- */
   .band { max-width: 1120px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 48px) 0; }
@@ -244,6 +263,69 @@
       <p class="faq-a" id="a0" role="region" aria-labelledby="q0">CROSSOVER is an alternative basketball platform built for athletes who want to compete in 1v1, 2v2 and 3v3 basketball.</p>
     </div>
     <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" aria-controls="a5" id="q5">What are the rules?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="a5" role="region" aria-labelledby="q5" hidden>
+        <div class="rules-tabs" role="tablist" aria-label="Game format">
+          <button class="rules-tab" role="tab" id="tab-1v1" aria-controls="rules-1v1" aria-selected="true">1V1</button>
+          <button class="rules-tab" role="tab" id="tab-2v2" aria-controls="rules-2v2" aria-selected="false" tabindex="-1">2V2</button>
+          <button class="rules-tab" role="tab" id="tab-3v3" aria-controls="rules-3v3" aria-selected="false" tabindex="-1">3V3</button>
+        </div>
+
+        <div class="rules-panel" id="rules-1v1" role="tabpanel" aria-labelledby="tab-1v1">
+          <p class="rules-goal">First player to <em>30</em></p>
+          <ul class="rules-list">
+            <li><b>Scoring:</b> 2s and 3s.</li>
+            <li><b>Halftime</b> at 15.</li>
+            <li><b>Timeouts:</b> 2 per half.</li>
+            <li><b>Shooting foul = 1 free throw.</b> Shoot 1 for 2 or 3, worth whatever the shot was. Make it, take it. Miss it, change of possession.</li>
+            <li><b>After 6 fouls,</b> every foul is an automatic free throw plus the ball.</li>
+            <li><b>And-1:</b> the bucket counts, plus 1 point.</li>
+            <li><b>Every possession</b> starts behind the 3-point line, from a ref pass.</li>
+            <li><b>4 dribbles max.</b> You must shoot within 5 seconds of your last dribble.</li>
+          </ul>
+        </div>
+
+        <div class="rules-panel" id="rules-2v2" role="tabpanel" aria-labelledby="tab-2v2" hidden>
+          <p class="rules-goal">First team to <em>40</em></p>
+          <ul class="rules-list">
+            <li><b>Scoring:</b> 2s and 3s.</li>
+            <li><b>Halftime</b> at 20.</li>
+            <li><b>Timeouts:</b> 2 per half.</li>
+            <li><b>Shooting foul = 1 free throw.</b> Shoot 1 for 2 or 3, worth whatever the shot was. Make it, take it. Miss it, change of possession.</li>
+            <li><b>2 back-to-back fouls</b> = 1 free throw.</li>
+            <li><b>And-1:</b> the bucket counts, plus 1 point.</li>
+            <li><b>Take back everything.</b> After any change of possession, including blocks and steals, take the ball back behind the 3-point line.</li>
+            <li><b>King of the Hill:</b> fouled? You can challenge the player who fouled you to a 1v1, starting behind the 3-point line. Score and you get double points. Miss and you lose the points you went for. No and-1 during the 1v1.</li>
+          </ul>
+        </div>
+
+        <div class="rules-panel" id="rules-3v3" role="tabpanel" aria-labelledby="tab-3v3" hidden>
+          <p class="rules-goal">First team to <em>21</em> or most points in <em>10</em> minutes</p>
+          <p class="rules-sub">Official FIBA 3x3 rules, plus our King of the Court rule.</p>
+          <ul class="rules-list">
+            <li><b>Court and teams:</b> half court, one basket. 3 players on the court and 1 sub per team.</li>
+            <li><b>Game length:</b> 10 minutes. The first team to 21 wins right away. If no one gets there, the higher score wins when time runs out.</li>
+            <li><b>Scoring:</b> 1 point inside the arc, 2 points behind the arc, 1 point per free throw.</li>
+            <li><b>Overtime:</b> if it's tied at the end, the first team to score 2 points in overtime wins.</li>
+            <li><b>Shot clock:</b> 12 seconds.</li>
+            <li><b>After a made basket,</b> the other team takes the ball from under the basket and dribbles or passes it out behind the arc. The defense can't play the ball inside the no-charge semicircle under the basket.</li>
+            <li><b>Clear the ball.</b> After a defensive rebound, steal or block, the ball must go behind the arc before you can score. After an offensive rebound, you can shoot right away.</li>
+            <li><b>Check ball.</b> Every dead ball restarts with a check ball between the two teams at the top, behind the arc.</li>
+            <li><b>Shooting fouls:</b> 1 free throw inside the arc, 2 free throws behind the arc. And-1: the basket counts, plus 1 free throw.</li>
+            <li><b>Team fouls:</b> on team fouls 7, 8 and 9, the other team shoots 2 free throws. From the 10th foul on, it's 2 free throws plus the ball. Players don't foul out for personal fouls.</li>
+            <li><b>Timeouts:</b> 1 per team.</li>
+            <li><b>Subs:</b> only when the ball is dead. The sub comes in from behind the end line opposite the basket and tags the teammate coming off.</li>
+          </ul>
+          <p class="rules-head">King of the Court</p>
+          <ul class="rules-list">
+            <li><b>Fouled?</b> You can challenge the player who fouled you to a 1v1, starting behind the arc.</li>
+            <li><b>Score</b> and you get double points. <b>Miss</b> and you lose the points you went for.</li>
+            <li><b>No and-1</b> during the 1v1.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="faq-item">
       <button class="faq-q" aria-expanded="false" aria-controls="a1" id="q1">When and where can I watch it?<span class="faq-icon" aria-hidden="true">+</span></button>
       <p class="faq-a" id="a1" role="region" aria-labelledby="q1" hidden>We livestream our events on YouTube, and we post all of our content on Instagram.</p>
     </div>
@@ -366,6 +448,23 @@
   setInterval(tickCountdown, 30000);
 
   // FAQ accordion: one answer open at a time
+  // Rules tabs (1v1 / 2v2 / 3v3)
+  const rTabs = [...document.querySelectorAll('.rules-tab')];
+  function pickTab(t) {
+    rTabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  rTabs.forEach((t, i) => {
+    t.addEventListener('click', () => pickTab(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = rTabs[(i + d + rTabs.length) % rTabs.length]; pickTab(n); n.focus(); }
+    });
+  });
+
   const questions = document.querySelectorAll('.faq-q');
   questions.forEach(q => q.addEventListener('click', () => {
     const wasOpen = q.getAttribute('aria-expanded') === 'true';
